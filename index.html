@@ -48,37 +48,36 @@ canvas{width:100%;height:auto;display:block;margin:18px auto 0;filter:drop-shado
   for(var s=0;s<35;s++){var b=document.createElement('b');b.style.left=Math.random()*100+'%';b.style.animationDuration=(8+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*15)+'s';b.style.width=b.style.height=(2+Math.random()*4)+'px';sn.appendChild(b);}
 
   // ---- пиксельная роза (белая) ----
-  var PAL={W:'#ffffff',L:'#f6f3f8',M:'#e7e1eb',N:'#d4ccdb',S:'#bdb3c8',D:'#a095ae',K:'#2b2535',k:'#34464a',g:'#a8b95a',h:'#8c9c48',o:'#6b7a38',O:'#4a5226',b:'#b5654a'};
+   var PAL={W:'#ffffff',L:'#f6f3f8',M:'#e7e1eb',N:'#d4ccdb',S:'#bdb3c8',D:'#a095ae',K:'#2b2535',k:'#34464a',g:'#a8b95a',h:'#8c9c48',o:'#6b7a38',O:'#4a5226',b:'#b5654a',e:'#5fae4e',v:'#3b7d3a',E:'#74688a'};
   var HEAD=[
-  ".......KKKKKKKK",
-  ".....KKWWWWWWWWKK",
-  "....KWWWWLLLLWWWWK",
-  "...KWWWLDDDDDDDWWWK",
-  "..KWWWLDDLLLLLLWWWWK",
-  "..KNNNDDMDDDDMMLLLLK",
-  ".KNNNSDMMDMMDDMLLLLLK",
-  ".KNNSSDMMDMDMDMLLLLLK",
-  ".KNNSNDMMDDDMDMLLLLLK",
-  ".KNNSNDDMMMMMDMLLLLLK",
-  ".KSSSSNDDDNDDDDDDDDWK",
-  "..KSSSSSNDDDDDDLLLLWWK",
-  ".KWSSSNSSSNNDNMMMMMLLLK",
-  ".KSNDSSSSSSDDNMMMMMLLLK",
-  "KSSNNDSSSSSDNNMMMMMLLLK",
-  ".KDSSSSSSSSDDSNNNNNMMMK",
-  "..KDDDDSKKKKDSNNNNNMMK",
-  "...KKKKK....KDSSSSSNK",
-  ".............KKSSSKK",
-  "...............KKK"
+  "........KKKK",
+  "......KKSDDDKKKKKK",
+  ".....KMLLLLMDDSNSDK",
+  "...KKLLLLLLSDMWWWLDK",
+  "..KDLLLLLMSDDLWWWWLDK",
+  ".KDNWWWNDDSNNSLLLLLSK",
+  ".KDWWWNDDNSNSMDMLLLMDK",
+  "KSSLWNDSDMMMDMDDNLLLEK",
+  "KSDDDDSSDNDDNMDSDNMSDK",
+  ".KDNNDDSDNNNNNDSSDSMEK",
+  ".KDNNNDSDDSSDDSDSLLLK",
+  ".KDNNNSDMWWWLNDSMMMMK",
+  "..KSNNDMLLLLLLLSNMMNK",
+  "..KDSSDMLLLLLLLLDMMK",
+  "...KSSSNLLLLLLLLDMNK",
+  "....KSSSLLLLLLLMSNK",
+  ".....KSDMMMMMMMDNNK",
+  "......KDDMMMMMDSSK",
+  ".......KKDSNSDDKK",
+  ".........KKKKKK"
   ];
-  var RL=["........hhh.","......kOohhh","....kkOoohh.","...kOOOoohk.","..kOOOOooOk.","gghoOOOOkk..","..kkkOOOkk..","......kkkk.."];
-  var LL=["......kkhhgg",".....kkhhoog","....kkhhooOO","...kkhoooOOO","...khoooOOOk","....kkOOOOkk","......kkkk.."];
+  var LEAF=["........KKKK.","......KKeeeeK","....KKeeeeveK","..KKeeeeveeKK",".KeeeeveeeKK.","KeevvveeKK...","KKKKKKKK....."];
   var SW=26, SH=42, spr=[];
   for(var y=0;y<SH;y++){spr.push([]);for(var x=0;x<SW;x++)spr[y].push('.');}
   function put(rows,x0,y0){rows.forEach(function(r,j){for(var i=0;i<r.length;i++){if(r[i]!=='.'&&y0+j<SH&&x0+i<SW)spr[y0+j][x0+i]=r[i];}});}
-  put(HEAD,1,0); put(["kkkkkk"],10,17);
-  for(y=18;y<SH;y++){spr[y][12]='k';spr[y][13]='g';}
-  put(RL,14,22); put(LL,0,29); spr[34][14]='b';
+  put(HEAD,1,0);
+  for(y=20;y<SH;y++){var sx=11-Math.floor((y-18)*0.28);spr[y][sx]='K';spr[y][sx+1]='e';spr[y][sx+2]='e';spr[y][sx+3]='K';}
+  put(LEAF,9,28);
 
   // ---- расстановка букета: 5 рядов по 5, первая роза — спереди по центру ----
   var SP=15, RH=12, pos=[];
