@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для Жасмин 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg1:#1b1326;--bg2:#0b0912;--ink:#f5eef7;--soft:#b9a9c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% 25%,var(--bg1),var(--bg2) 75%) fixed;color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;text-align:center;overflow-x:hidden}
+.wrap{max-width:520px;margin:0 auto;padding:28px 16px 40px;position:relative;z-index:1}
+h1{font-family:'Marck Script',cursive,serif;font-weight:400;font-size:clamp(40px,11vw,60px);margin:8px 0 0;text-shadow:0 0 24px rgba(255,255,255,.35)}
+.sub{color:var(--soft);font-style:italic;font-size:19px;margin:4px 0 0}
+canvas{width:100%;height:auto;display:block;margin:18px auto 0;filter:drop-shadow(0 0 22px rgba(255,255,255,.10))}
+.count{font-size:26px;margin:10px 0 2px}
+.note{color:var(--soft);font-size:18px;margin:0;min-height:2.6em}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto 0;max-width:340px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--soft);opacity:.6}
+.dots i.on{background:#fff;border-color:#fff;opacity:1;box-shadow:0 0 8px #fff}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.snow b{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+@media (prefers-reduced-motion:reduce){.snow b{animation:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="wrap">
+  <h1>любимая Жасмин</h1>
+  <p class="sub">каждый день — одна белая роза для тебя</p>
+  <canvas id="c"></canvas>
+  <p class="count" id="count"></p>
+  <p class="note" id="note"></p>
+  <div class="dots" id="dots"></div>
+</div>
+<script>
+(function(){
+  // Первая роза — в момент START, дальше ровно одна каждые 24 часа (в любом часовом поясе)
+  var TOTAL=25, START=new Date('2026-12-05T19:14:00Z'), STEP=864e5;
+  var preview=/^#d(\d+)$/.exec(location.hash); // предпросмотр: ссылка#d12
+  function calc(){var v=preview?parseInt(preview[1],10):Math.floor((Date.now()-START.getTime())/STEP)+1;return Math.max(0,Math.min(TOTAL,v));}
+  var n=calc();
+
+  // снег
+  var sn=document.getElementById('snow');
+  for(var s=0;s<35;s++){var b=document.createElement('b');b.style.left=Math.random()*100+'%';b.style.animationDuration=(8+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*15)+'s';b.style.width=b.style.height=(2+Math.random()*4)+'px';sn.appendChild(b);}
+
+  // ---- пиксельная роза (белая) ----
+  var PAL={W:'#ffffff',L:'#f3eef7',M:'#dcd2e6',S:'#bbaccb',D:'#94849f',k:'#34464a',g:'#a8b95a',h:'#8c9c48',o:'#6b7a38',O:'#4a5226',b:'#b5654a'};
+  var HEAD=[
+  "..........WWWWWLL",
+  "........LWWWLLWWLLL",
+  "......LLLMLLWWLLLMLL",
+  ".....LMMLLLWLLLLMMLLLL",
+  "....LMSMMLLLLLMMLLLLMML",
+  "....MSSMMMLLLMMMMLLLMMLL",
+  "....MSSSMMMMMMMMMMMMMLLM",
+  "....SSSSMMMMMMLLMMMMMMM",
+  "....DSSSSMMMMMLMMMMMMMS",
+  ".....DSSSSSMMMMMMMMMMS",
+  ".....DDSSSSSSMMMMMMMSS",
+  "......DDSSSSSSSMMMMSS",
+  ".......DDDSSSSSSSSSS",
+  "........kDDDSSSSSSkk",
+  ".........kkkkkkkkk",
+  "..........kkkkkkkggg",
+  "............kk..g.g"
+  ];
+  var RL=["........hhh.","......kOohhh","....kkOoohh.","...kOOOoohk.","..kOOOOooOk.","gghoOOOOkk..","..kkkOOOkk..","......kkkk.."];
+  var LL=["......kkhhgg",".....kkhhoog","....kkhhooOO","...kkhoooOOO","...khoooOOOk","....kkOOOOkk","......kkkk.."];
+  var SW=26, SH=40, spr=[];
+  for(var y=0;y<SH;y++){spr.push([]);for(var x=0;x<SW;x++)spr[y].push('.');}
+  function put(rows,x0,y0){rows.forEach(function(r,j){for(var i=0;i<r.length;i++){if(r[i]!=='.'&&y0+j<SH&&x0+i<SW)spr[y0+j][x0+i]=r[i];}});}
+  put(HEAD,0,0);
+  for(y=17;y<SH;y++){spr[y][12]='k';spr[y][13]='g';}
+  put(RL,14,20); put(LL,0,27); spr[32][14]='b';
+
+  // ---- расстановка букета: 5 рядов по 5, первая роза — спереди по центру ----
+  var SP=14, RH=11, pos=[];
+  for(var r=0;r<5;r++)for(var c=0;c<5;c++){pos.push({x:c*SP+(r%2?7:0),y:r*RH+(((r*5+c)*7)%3)-1});}
+  var W=4*SP+7+SW, H=4*RH+SH+2;
+  var fx=2*SP, fy=4*RH;
+  pos.forEach(function(p){p.y=Math.max(0,p.y);});
+  pos.sort(function(a,b){return Math.hypot(a.x-fx,(a.y-fy)*1.4)-Math.hypot(b.x-fx,(b.y-fy)*1.4);});
+  pos.forEach(function(p,i){p.i=i;});
+
+  var cv=document.getElementById('c'), ctx=cv.getContext('2d');
+  var dpr=window.devicePixelRatio||1, avail=Math.min(window.innerWidth-32,488);
+  var K=Math.max(2,Math.ceil(avail*dpr/W));
+  cv.width=W*K; cv.height=H*K;
+  cv.style.maxWidth=Math.min(avail,488)+'px';
+
+  function drawRose(p,frac){
+    var from=Math.floor(SH*(1-frac));
+    for(var j=from;j<SH;j++)for(var i=0;i<SW;i++){
+      var ch=spr[j][i]; if(ch==='.')continue;
+      ctx.fillStyle=PAL[ch]; ctx.fillRect((p.x+i)*K,(p.y+j)*K,K,K);
+    }
+  }
+  function render(frac){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var sh=pos.slice(0,n).sort(function(a,b){return a.y-b.y||a.x-b.x;});
+    sh.forEach(function(p){drawRose(p,p.i===n-1?frac:1);});
+  }
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animate(){
+    if(n>0&&!reduce){
+      var t0=null;
+      (function step(t){
+        if(t0===null)t0=t;
+        var f=Math.min(1,(t-t0)/1500); f=1-Math.pow(1-f,3);
+        render(f); if(f<1)requestAnimationFrame(step);
+      })(performance.now());
+    } else render(1);
+  }
+  animate();
+
+  // ---- тексты ----
+  var cEl=document.getElementById('count'), nt=document.getElementById('note'), d=document.getElementById('dots');
+  var dots=[];
+  for(var k=0;k<TOTAL;k++){var e=document.createElement('i');d.appendChild(e);dots.push(e);}
+  function pad(x){return (x<10?'0':'')+x}
+  function texts(){
+    dots.forEach(function(e,i){e.className=i<n?'on':'';});
+    if(n===0)cEl.textContent='Скоро…'; else cEl.textContent='Роз в букете: '+n+' из '+TOTAL;
+    if(n>=TOTAL){nt.textContent='Букет готов 🤍 Тебя ждут настоящие';return;}
+    if(preview){nt.textContent='Заходи завтра — появится новая 🤍';return;}
+    var ms=Math.max(0,START.getTime()+n*STEP-Date.now()), s=Math.floor(ms/1000);
+    nt.textContent=(n===0?'Первая роза':'Следующая роза')+' через '+pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+  }
+  texts();
+  if(!preview)setInterval(function(){var c=calc();if(c>n){n=c;animate();}texts();},1000);
+})();
+</script>
+</body>
+</html>
