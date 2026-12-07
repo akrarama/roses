@@ -189,7 +189,10 @@ if(typeof module!=='undefined')module.exports={compose:compose,hit:hit,pos:pos,P
   var DEFAULT='каждый день — одна белая роза для тебя';
   var LINES=[
     "из всех наших встреч каждая самая любимая ❤️",
-    "Iris - Goo Goo Dolls 0:11",
+    "Iris - Goo Goo Dolls [0:11]",
+    "The Neighbourhood - LoveBomb [2:17] ",
+    "Ravyn Lenae - Love Me Not [1:53]",
+    
   ];
   var dots=[], sel=-1;
   for(var k=0;k<TOTAL;k++){(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Строчка '+(k+1));b.appendChild(document.createElement('i'));b.addEventListener('click',function(){if(k<n){sel=(k===n-1)?-1:k;texts();}});d.appendChild(b);dots.push(b);})(k);}
