@@ -71,9 +71,9 @@ canvas{cursor:pointer;touch-action:manipulation;width:100%;height:auto;display:b
 .lm img,.lm video{max-width:100%;border-radius:10px;display:block;margin:8px 0}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(30,22,44,.95);border:1px solid rgba(255,255,255,.25);color:var(--ink);padding:9px 16px;border-radius:999px;font-size:17px;opacity:0;pointer-events:none;transition:all .3s;z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.stage{position:relative;width:100%;max-width:488px;margin:14px auto 0}
-.stage #c{margin:0}
-.stage .cats{position:absolute;left:0;bottom:0;width:34%;height:auto;margin:0;cursor:pointer;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.stage{position:relative;width:100%;max-width:488px;margin:14px auto 0;isolation:isolate}
+.stage #c{display:block;position:relative;z-index:1;width:100%;height:auto;margin:0}
+.stage .cats{display:block;position:absolute;left:0;bottom:0;width:34%;height:auto;aspect-ratio:46 / 43;margin:0;padding:0;z-index:10;opacity:1;visibility:visible;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:0}
 .snow b{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
@@ -510,6 +510,15 @@ function drawCats(t,lean,hearts,tapBoost){
   var catsCv=document.getElementById('cats'), cctx=catsCv.getContext('2d');
   var CK=Math.max(3,Math.ceil(avail*0.34*dpr/CW));
   catsCv.width=CW*CK;catsCv.height=CH*CK;
+  catsCv.style.position='absolute';
+  catsCv.style.left='0';
+  catsCv.style.bottom='0';
+  catsCv.style.width='34%';
+  catsCv.style.height='auto';
+  catsCv.style.aspectRatio='46 / 43';
+  catsCv.style.zIndex='10';
+  catsCv.style.display='block';
+  catsCv.style.visibility='visible';
   var cHearts=[], lastHeart=0, tapT=-1e9;
   function leanAt(t){
     var ph=t%7000,l=0;if(ph>5200&&ph<6600)l=Math.sin((ph-5200)/1400*Math.PI);
