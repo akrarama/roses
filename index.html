@@ -651,5 +651,91 @@ function drawCats(t,lean,hearts,tapBoost){
     });
   });
 
+
   return buf;
 }
+
+// ===== ЗАПУСК КОТИКОВ =====
+var catsCanvas = document.getElementById('cats');
+
+if (catsCanvas) {
+  var catsCtx = catsCanvas.getContext('2d');
+  var catsScale = 4;
+
+  catsCanvas.width = CW * catsScale;
+  catsCanvas.height = CH * catsScale;
+
+  var catHearts = [];
+  var catLean = 0;
+  var catTapBoost = 0;
+
+  function paintCats(t) {
+    var buf = drawCats(t, catLean, catHearts, catTapBoost);
+
+    catsCtx.clearRect(0, 0, catsCanvas.width, catsCanvas.height);
+
+    for (var i = 0; i < buf.length; i++) {
+      if (!buf[i]) continue;
+
+      catsCtx.fillStyle = buf[i];
+
+      var x = i % CW;
+      var y = Math.floor(i / CW);
+
+      catsCtx.fillRect(
+        x * catsScale,
+        y * catsScale,
+        catsScale,
+        catsScale
+      );
+    }
+
+    catHearts = catHearts.filter(function(h) {
+      return t - h.t0 < 2400;
+    });
+
+    requestAnimationFrame(paintCats);
+  }
+
+  catsCanvas.addEventListener('click', function(e) {
+    var rect = catsCanvas.getBoundingClientRect();
+
+    var x = (e.clientX - rect.left) / rect.width * CW;
+    var y = (e.clientY - rect.top) / rect.height * CH;
+
+    catHearts.push({
+      x: x,
+      y: y,
+      t0: performance.now(),
+      ph: Math.random() * 6
+    });
+
+    catLean = Math.random() > 0.5 ? 1 : -1;
+
+    setTimeout(function() {
+      catLean = 0;
+    }, 500);
+  });
+
+  requestAnimationFrame(paintCats);
+}
+
+// ===== ЗАПУСК КАЛЕНДАРЯ И ТАЙМЕРА =====
+texts();
+
+setInterval(function() {
+  var newN = calc();
+
+  if (newN !== n) {
+    n = newN;
+    animate();
+  }
+
+  texts();
+}, 1000);
+
+})(); 
+</script>
+</body>
+</html>
+
